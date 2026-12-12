@@ -102,7 +102,7 @@ opt.spelllang      = { "el", "en" }
 -- Show character on those element
 opt.showbreak      = "|"
 
-opt.colorcolumn    = { 64, 78 }
+opt.colorcolumn    = "64,78"
 
 -- For mkview
 opt.viewoptions    = { "folds", "cursor" }

@@ -1,5 +1,10 @@
+local convert_signature_help_to_markdown_lines = require("vim.lsp.util").convert_signature_help_to_markdown_lines
 local function insert_next(cmp)
     return cmp.select_next()
+end
+
+local function show_and_insert_or_accept_single(cmp)
+    return cmp.show_and_insert_or_accept_single({ force = true })
 end
 
 local function show(cmp)
@@ -18,6 +23,10 @@ end
 
 local function select_and_accept(cmp)
     return cmp.select_and_accept { force = true }
+end
+
+local function accept(cmp)
+    return cmp.accept()
 end
 
 local function snippet_forward(cmp)
@@ -39,7 +48,7 @@ end
 
 local function tab_complete(cmp)
     if has_words_before() then
-        return cmp.insert_next()
+        return show_and_insert_or_accept_single(cmp)
     end
     return false
 end
@@ -50,6 +59,12 @@ cmp.setup {
     fuzzy = { implementation = "prefer_rust" },
     completion = {
         documentation = { auto_show = false },
+        list = {
+            selection = {
+                preselect = false,
+                auto_insert = true
+            }
+        },
         accept = { auto_brackets = { enabled = true } },
         menu = {
             auto_show = true,
@@ -76,9 +91,9 @@ cmp.setup {
         ["<C-n>"] = { insert_next, fallback },
         ["<C-p>"] = { insert_prev, fallback },
         ["<C-y>"] = { select_and_accept },
-        ["<Return>"] = { select_and_accept, fallback },
+        ["<Return>"] = { accept, fallback },
         ["<C-e>"] = { cancel },
-        ["<C-j>"] = { snippet_backward, fallback },
-        ["<C-k>"] = { snippet_forward, fallback },
+        ["<C-j>"] = { snippet_forward, fallback },
+        ["<C-k>"] = { snippet_backward, fallback },
     }
 }
