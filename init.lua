@@ -2,7 +2,9 @@ require "greek_keymaps"
 
 vim.g.mapleader = " "
 
-require "vim._core.ui2" .enable {}
+-- require "vim._core.ui2" .enable {}
+
+vim.lsp.log.set_level(vim.log.levels.OFF)
 
 vim.cmd.packadd "nvim.undotree"
 vim.cmd.packadd "nvim.tohtml"
@@ -23,7 +25,6 @@ vim.api.nvim_create_autocmd("VimEnter", {
     end,
 })
 
-vim.lsp.log.set_level(vim.log.levels.OFF)
 if not vim.g.vscode then
     vim.cmd.colorscheme "dark-lord"
 end
