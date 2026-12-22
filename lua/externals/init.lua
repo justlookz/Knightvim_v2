@@ -1,6 +1,17 @@
 vim.pack.add {
-    'https://github.com/saghen/blink.lib',
-    'https://github.com/saghen/blink.cmp',
+    -- 'https://github.com/saghen/blink.lib',
+    -- 'https://github.com/saghen/blink.cmp',
+
+    "https://github.com/hrsh7th/nvim-cmp",
+    "https://github.com/hrsh7th/cmp-nvim-lsp",
+    "https://github.com/hrsh7th/cmp-buffer",
+    "https://github.com/hrsh7th/cmp-calc",
+    "https://github.com/hrsh7th/cmp-cmdline",
+    "https://github.com/onsails/lspkind.nvim",
+    "https://github.com/saadparwaiz1/cmp_luasnip",
+
+    "https://github.com/L3MON4D3/LuaSnip",
+
     "https://github.com/nvim-tree/nvim-web-devicons",
     "https://github.com/nvim-lua/plenary.nvim",
     "https://github.com/catgoose/nvim-colorizer.lua",
@@ -10,7 +21,7 @@ vim.pack.add {
     'https://github.com/stevearc/oil.nvim',
     "https://github.com/folke/which-key.nvim",
     "https://github.com/folke/todo-comments.nvim",
-    "https://github.com/windwp/nvim-autopairs",
+    "https://github.com/windwp/nvim-autopairs", --Required
     "https://github.com/epheien/termdbg",
     "https://github.com/nvim-telescope/telescope.nvim",
     "https://github.com/NeogitOrg/neogit",
@@ -48,7 +59,8 @@ vim.api.nvim_create_autocmd("VimEnter", {
             require "externals.colorizer"
         end
 
-        require "externals.blink"
+        -- require "externals.blink"
+        require "externals.cmp"
         require "externals.mini"
         require "externals.colorizer"
         require "externals.telescope"
